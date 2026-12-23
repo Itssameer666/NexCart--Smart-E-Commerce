@@ -63,6 +63,7 @@ import {
   refundAndCancelAdminOrder,
   reconcileAdminRefund,
 } from '../services/orderService.js';
+import { API_BASE_URL, resolveBackendImageUrl } from '../services/api.js';
 import { useStore } from '../context/StoreContext';
 
 const ORDER_STATUS_OPTIONS = [
@@ -109,9 +110,7 @@ function mapAdminProduct(p) {
     stockQuantity: Number(p.stockQuantity !== undefined ? p.stockQuantity : p.stock) || 0,
     sales: 0,
     image: p.imagePath
-      ? p.imagePath.startsWith('http') || p.imagePath.startsWith('/')
-        ? p.imagePath
-        : `http://localhost:8080/uploads/products/${p.imagePath}`
+      ? resolveBackendImageUrl(p.imagePath, '📦')
       : '📦',
     imagePath: p.imagePath || '',
     description: p.description || '',
@@ -386,7 +385,7 @@ const AdminDash = () => {
     }
 
     if (hasError) {
-      setBackendError('Backend connect nahi ho pa raha hai (http://localhost:8080). Make sure Spring Boot server is running.');
+      setBackendError(`Backend connect nahi ho pa raha hai (${API_BASE_URL}). Make sure Spring Boot server is running.`);
     }
     setIsLoadingBackend(false);
   }, []);
@@ -434,9 +433,7 @@ const AdminDash = () => {
                     stock: p.stockQuantity !== undefined ? p.stockQuantity : item.stock,
                     category: typeof p.category === 'object' ? p.category?.categoryName : (p.category || item.category),
                     image: p.imagePath
-                      ? p.imagePath.startsWith('http') || p.imagePath.startsWith('/')
-                        ? p.imagePath
-                        : `http://localhost:8080/uploads/products/${p.imagePath}`
+                      ? resolveBackendImageUrl(p.imagePath, item.image)
                       : item.image,
                   }
                 : item
@@ -467,9 +464,7 @@ const AdminDash = () => {
             stockQuantity: Number(p.stockQuantity) || productData.stockQuantity,
             sales: 0,
             image: p.imagePath
-              ? p.imagePath.startsWith('http') || p.imagePath.startsWith('/')
-                ? p.imagePath
-                : `http://localhost:8080/uploads/products/${p.imagePath}`
+              ? resolveBackendImageUrl(p.imagePath, productData.imagePath || '📦')
               : (productData.imagePath || '📦'),
             imagePath: p.imagePath || '',
             description: p.description || productData.description || '',
@@ -1598,10 +1593,7 @@ const AdminDash = () => {
                                     {(() => {
                                       const catImg = cat.imagePath || getCategoryImageFallback(cat.id, cat.categoryName || cat.name);
                                       if (!catImg) return <Layers size={17} />;
-                                      const resolvedSrc =
-                                        catImg.startsWith('http') || catImg.startsWith('data:') || catImg.startsWith('/')
-                                          ? catImg
-                                          : `http://localhost:8080/uploads/products/${catImg}`;
+                                      const resolvedSrc = resolveBackendImageUrl(catImg);
                                       return (
                                         <img
                                           src={resolvedSrc}

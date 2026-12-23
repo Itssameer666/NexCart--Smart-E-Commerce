@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react';
 import { Upload, X, Image as ImageIcon, Check } from 'lucide-react';
+import { resolveBackendImageUrl } from '../services/api';
 
 const initialFormState = {
   productName: '',
@@ -11,17 +12,7 @@ const initialFormState = {
 };
 
 function resolveProductPreviewUrl(rawPath) {
-  if (!rawPath) return '';
-  if (
-    rawPath.startsWith('http://') ||
-    rawPath.startsWith('https://') ||
-    rawPath.startsWith('data:') ||
-    rawPath.startsWith('blob:') ||
-    rawPath.startsWith('/')
-  ) {
-    return rawPath;
-  }
-  return `http://localhost:8080/uploads/products/${rawPath}`;
+  return resolveBackendImageUrl(rawPath, '');
 }
 
 function buildInitialForm(product, categories) {

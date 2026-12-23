@@ -1,20 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
 import { X, Layers, Upload, Image as ImageIcon, Check } from 'lucide-react';
+import { resolveBackendImageUrl } from '../services/api';
 
 function resolveCategoryPreview(cat) {
   if (!cat) return '';
   const raw = cat.imagePath || cat.image || '';
-  if (!raw) return '';
-  if (
-    raw.startsWith('http://') ||
-    raw.startsWith('https://') ||
-    raw.startsWith('data:') ||
-    raw.startsWith('blob:') ||
-    raw.startsWith('/')
-  ) {
-    return raw;
-  }
-  return `http://localhost:8080/uploads/products/${raw}`;
+  return resolveBackendImageUrl(raw, '');
 }
 
 const CategoryModal = ({ isOpen, onClose, onSave, category = null }) => {

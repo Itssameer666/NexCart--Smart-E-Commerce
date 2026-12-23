@@ -16,6 +16,7 @@ import {
 import { useStore } from '../context/StoreContext';
 import { formatPrice } from '../data/storeData';
 import { DEFAULT_PRODUCT_IMAGE } from '../utils/categoryAssets';
+import { resolveBackendImageUrl } from '../services/api';
 import {
   sendCustomerMessage,
   getCustomerHistory,
@@ -33,22 +34,7 @@ const DEFAULT_SUGGESTIONS = [
 ];
 
 function resolveProductImage(imagePath) {
-  if (!imagePath || typeof imagePath !== 'string') {
-    return DEFAULT_PRODUCT_IMAGE;
-  }
-  const trimmed = imagePath.trim();
-  if (!trimmed) {
-    return DEFAULT_PRODUCT_IMAGE;
-  }
-  if (
-    trimmed.startsWith('http://') ||
-    trimmed.startsWith('https://') ||
-    trimmed.startsWith('data:') ||
-    trimmed.startsWith('/')
-  ) {
-    return trimmed;
-  }
-  return `http://localhost:8080/uploads/products/${trimmed}`;
+  return resolveBackendImageUrl(imagePath, DEFAULT_PRODUCT_IMAGE);
 }
 
 export default function AiChatWidget() {

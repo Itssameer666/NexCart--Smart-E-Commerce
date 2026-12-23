@@ -13,6 +13,7 @@ import {
   updateCartItem,
   removeCartItem,
 } from '../services/cartService';
+import { resolveBackendImageUrl } from '../services/api';
 import {
   getCategoryFrontendAsset,
   CATEGORY_FALLBACK_POOL,
@@ -44,16 +45,7 @@ function mapBackendCategory(c, index = 0, usedFallbackImages = null) {
   const rawImg = c.imagePath || c.image || getCategoryImageFallback(c.id, name) || '';
   let resolvedImage = asset.image;
   if (rawImg) {
-    if (
-      rawImg.startsWith('http://') ||
-      rawImg.startsWith('https://') ||
-      rawImg.startsWith('data:') ||
-      rawImg.startsWith('/')
-    ) {
-      resolvedImage = rawImg;
-    } else {
-      resolvedImage = `http://localhost:8080/uploads/products/${rawImg}`;
-    }
+    resolvedImage = resolveBackendImageUrl(rawImg, asset.image);
   } else if (usedFallbackImages) {
     if (usedFallbackImages.has(resolvedImage)) {
       const nextUnique = CATEGORY_FALLBACK_POOL.find((img) => !usedFallbackImages.has(img));
@@ -88,18 +80,9 @@ function mapBackendProduct(p) {
   const brandName = p.brand || catName;
   const stockNum = Number(p.stockQuantity !== undefined ? p.stockQuantity : p.stock) || 0;
 
-  let imageUrl = DEFAULT_PRODUCT_IMAGE;
-  if (p.imagePath) {
-    if (
-      p.imagePath.startsWith('http://') ||
-      p.imagePath.startsWith('https://') ||
-      p.imagePath.startsWith('/')
-    ) {
-      imageUrl = p.imagePath;
-    } else {
-      imageUrl = `http://localhost:8080/uploads/products/${p.imagePath}`;
-    }
-  }
+  const imageUrl = p.imagePath
+    ? resolveBackendImageUrl(p.imagePath, DEFAULT_PRODUCT_IMAGE)
+    : DEFAULT_PRODUCT_IMAGE;
 
   const defaultHighlights = [
     `Authentic ${brandName} ${catName} engineering`,

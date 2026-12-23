@@ -1,7 +1,27 @@
 import axios from "axios";
 
+export const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:8080"
+).replace(/\/+$/, "");
+
+export function resolveBackendImageUrl(rawPath, fallback = "") {
+  if (!rawPath || typeof rawPath !== "string") return fallback;
+  const trimmed = rawPath.trim();
+  if (!trimmed) return fallback;
+  if (
+    trimmed.startsWith("http://") ||
+    trimmed.startsWith("https://") ||
+    trimmed.startsWith("data:") ||
+    trimmed.startsWith("blob:") ||
+    trimmed.startsWith("/")
+  ) {
+    return trimmed;
+  }
+  return `${API_BASE_URL}/uploads/products/${trimmed}`;
+}
+
 const api = axios.create({
-  baseURL: 'http://localhost:8080/',
+  baseURL: `${API_BASE_URL}/`,
   withCredentials: true,
   timeout: 10000,
   headers: {
