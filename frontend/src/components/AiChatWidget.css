@@ -1,0 +1,590 @@
+/* ==========================================================================
+   NEXCART AI ASSISTANT — THEME-AWARE FLOATING CHATBOT & ADMIN AI STYLES
+   ========================================================================== */
+
+.nex-ai-root {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 1055;
+  font-family: var(--font-sans);
+}
+
+/* Floating Action Button */
+.nex-ai-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 18px 11px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-border);
+  background: var(--inverse-bg);
+  color: var(--inverse-text);
+  box-shadow: var(--shadow-lg);
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.nex-ai-fab:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-primary);
+  box-shadow: 0 14px 36px rgba(201, 162, 39, 0.28);
+}
+
+.nex-ai-fab-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-primary), var(--gold-hover));
+  color: #141414;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nex-ai-fab-label {
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* Floating Chat Window */
+.nex-ai-window {
+  width: 390px;
+  max-width: calc(100vw - 24px);
+  height: 570px;
+  max-height: calc(100vh - 44px);
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-xl);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--gold-border);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  transition: width var(--transition-fast), height var(--transition-fast);
+}
+
+.nex-ai-window-expanded {
+  width: 540px;
+  height: 680px;
+}
+
+/* Header */
+.nex-ai-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: var(--inverse-bg);
+  color: var(--inverse-text);
+  border-bottom: 1px solid var(--gold-border);
+}
+
+.nex-ai-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nex-ai-avatar-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--gold-primary), var(--gold-hover));
+  color: #141414;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.nex-ai-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.nex-ai-subtitle {
+  font-size: 11.5px;
+  opacity: 0.8;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.nex-ai-online-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  display: inline-block;
+}
+
+.nex-ai-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nex-ai-icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  opacity: 0.85;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.nex-ai-icon-btn:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Scrollable Body */
+.nex-ai-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  background: var(--bg-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nex-ai-empty-state {
+  margin: auto;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+/* Welcome Banner */
+.nex-ai-welcome-card {
+  background: var(--card-bg);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.nex-ai-welcome-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gold-primary);
+  background: var(--gold-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.nex-ai-welcome-card h6 {
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text-primary);
+}
+
+.nex-ai-welcome-card p {
+  font-size: 12.8px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* Message Rows & Bubbles */
+.nex-ai-msg-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nex-ai-msg-user {
+  align-items: flex-end;
+}
+
+.nex-ai-msg-assistant {
+  align-items: flex-start;
+}
+
+.nex-ai-bubble {
+  max-width: 88%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  line-height: 1.52;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.nex-ai-bubble-user {
+  background: linear-gradient(135deg, var(--gold-primary), var(--gold-hover));
+  color: #151515;
+  font-weight: 500;
+  border-bottom-right-radius: 4px;
+}
+
+.nex-ai-bubble-ai {
+  background: var(--card-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-bottom-left-radius: 4px;
+  box-shadow: var(--shadow-sm);
+}
+
+.nex-ai-typing-bubble {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-secondary);
+}
+
+.nex-ai-typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nex-ai-typing-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-primary);
+  animation: nexAiBounce 1.1s infinite ease-in-out;
+}
+
+.nex-ai-typing-dots span:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.nex-ai-typing-dots span:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+@keyframes nexAiBounce {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+/* Product Cards inside Chat */
+.nex-ai-cards-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: 8px;
+}
+
+.nex-ai-product-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.nex-ai-product-card:hover {
+  border-color: var(--gold-primary);
+  transform: translateY(-1px);
+}
+
+.nex-ai-product-img-btn {
+  border: none;
+  padding: 0;
+  background: var(--bg-secondary);
+  height: 108px;
+  width: 100%;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.nex-ai-product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.nex-ai-product-info {
+  padding: 8px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+
+.nex-ai-product-cat {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--gold-primary);
+}
+
+.nex-ai-product-name {
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.nex-ai-product-name:hover {
+  color: var(--gold-primary);
+}
+
+.nex-ai-product-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-top: auto;
+}
+
+.nex-ai-product-price {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.nex-ai-stock-tag {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 999px;
+}
+
+.nex-ai-stock-in {
+  background: rgba(34, 197, 94, 0.14);
+  color: #16a34a;
+}
+
+.nex-ai-stock-out {
+  background: rgba(239, 68, 68, 0.14);
+  color: #dc2626;
+}
+
+.nex-ai-add-btn {
+  margin-top: 4px;
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 11.8px;
+  font-weight: 600;
+  background: var(--gold-primary);
+  color: #151515;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.nex-ai-add-btn:hover:not(:disabled) {
+  background: var(--gold-hover);
+}
+
+.nex-ai-add-btn.added {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.nex-ai-add-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Pending Confirmation Card */
+.nex-ai-confirm-card {
+  background: var(--card-bg);
+  border: 1.5px solid var(--gold-primary);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.nex-ai-confirm-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold-primary);
+  margin-bottom: 4px;
+}
+
+.nex-ai-confirm-msg {
+  font-size: 12.5px;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.nex-ai-confirm-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.nex-ai-confirm-yes,
+.nex-ai-confirm-no {
+  flex: 1;
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nex-ai-confirm-yes {
+  border: none;
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.nex-ai-confirm-no {
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+/* Error Banner */
+.nex-ai-error-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  background: rgba(239, 68, 68, 0.12);
+  color: #dc2626;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+/* Suggested Chips */
+.nex-ai-suggestions {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 8px 12px;
+  background: var(--card-bg);
+  border-top: 1px solid var(--border-color);
+  scrollbar-width: none;
+}
+
+.nex-ai-suggestions::-webkit-scrollbar {
+  display: none;
+}
+
+.nex-ai-chip {
+  flex-shrink: 0;
+  border: 1px solid var(--gold-border);
+  background: var(--gold-soft);
+  color: var(--text-primary);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 11.8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.nex-ai-chip:hover {
+  border-color: var(--gold-primary);
+}
+
+/* Input Bar */
+.nex-ai-input-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--card-bg);
+  border-top: 1px solid var(--border-color);
+}
+
+.nex-ai-textarea {
+  flex: 1;
+  resize: none;
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 13.5px;
+  max-height: 92px;
+  outline: none;
+}
+
+.nex-ai-textarea:focus {
+  border-color: var(--gold-primary);
+}
+
+.nex-ai-send-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, var(--gold-primary), var(--gold-hover));
+  color: #151515;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: opacity var(--transition-fast);
+}
+
+.nex-ai-send-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Admin AI Panel Variant */
+.nex-admin-ai-panel {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 190px);
+  min-height: 480px;
+  max-height: 760px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+@media (max-width: 576px) {
+  .nex-ai-root {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .nex-ai-window {
+    width: calc(100vw - 24px);
+    height: min(78vh, 560px);
+  }
+}

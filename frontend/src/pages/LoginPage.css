@@ -1,0 +1,458 @@
+/* ==========================================================================
+   AURELIA LUXURY LOGIN PAGE — WHITE & GOLD ATELIER THEME
+   Palette:
+     Primary Background:   #FFFFFF
+     Secondary Background: #F8F8F6 (Alabaster Ivory)
+     Primary Text:         #1C1C1C (Charcoal)
+     Secondary Text:       #777777 (Warm Slate)
+     Gold Primary:         #C9A227 (Luxury Gold)
+     Gold Hover:           #A98216
+     Gold Soft:            #FBF7E9
+     Borders:              #EAEAEA
+   ========================================================================== */
+
+.luxe-login-wrapper {
+  min-height: 100vh;
+  width: 100%;
+  background-color: #F8F8F6;
+  background-image: 
+    radial-gradient(circle at 10% 15%, rgba(201, 162, 39, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 90% 85%, rgba(201, 162, 39, 0.06) 0%, transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.9) 0%, transparent 80%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1rem;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #1C1C1C;
+}
+
+/* Ambient Top Ribbon */
+.luxe-login-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #FFFFFF;
+  border: 1px solid rgba(201, 162, 39, 0.3);
+  padding: 0.45rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #A98216;
+  box-shadow: 0 4px 16px rgba(201, 162, 39, 0.08);
+  margin-bottom: 1.5rem;
+}
+
+.luxe-login-badge .live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #10B981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+  display: inline-block;
+  animation: pulseDot 2s infinite;
+}
+
+@keyframes pulseDot {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* Main Luxury Card Container */
+.luxe-login-card {
+  width: 100%;
+  max-width: 520px;
+  background: #FFFFFF;
+  border: 1px solid #EAEAEA;
+  border-top: 4px solid #C9A227;
+  border-radius: 20px;
+  padding: 2.75rem 2.5rem;
+  box-shadow: 
+    0 20px 60px rgba(28, 28, 28, 0.06),
+    0 1px 3px rgba(201, 162, 39, 0.08);
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+@media (max-width: 576px) {
+  .luxe-login-card {
+    padding: 2rem 1.5rem;
+    border-radius: 16px;
+  }
+}
+
+/* Brand Emblem Header */
+.luxe-brand-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.luxe-brand-crest {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FBF7E9 0%, #FFFFFF 60%, #F5E8BA 100%);
+  border: 1.5px solid #C9A227;
+  color: #A98216;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.9rem;
+  box-shadow: 0 6px 18px rgba(201, 162, 39, 0.15);
+}
+
+.luxe-brand-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #1C1C1C;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.luxe-brand-sub {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #C9A227;
+  margin-top: 0.25rem;
+}
+
+.luxe-page-heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #1C1C1C;
+  margin-top: 1.25rem;
+  margin-bottom: 0.35rem;
+}
+
+.luxe-page-sub {
+  font-size: 0.85rem;
+  color: #777777;
+  margin-bottom: 0;
+  line-height: 1.5;
+}
+
+/* Luxury Role Selector Tabs */
+.luxe-role-tabs {
+  display: flex;
+  background: #F8F8F6;
+  border: 1px solid #EAEAEA;
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 1.5rem;
+  gap: 4px;
+}
+
+.luxe-role-tab {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.75rem;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #777777;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.luxe-role-tab:hover {
+  color: #1C1C1C;
+}
+
+.luxe-role-tab.active {
+  background: #FFFFFF;
+  color: #1C1C1C;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(201, 162, 39, 0.25);
+  font-weight: 700;
+}
+
+.luxe-role-tab.active .tab-icon {
+  color: #C9A227;
+}
+
+/* 1-Click Quick Demo Access Banner */
+.luxe-demo-strip {
+  background: #FBF7E9;
+  border: 1px dashed rgba(201, 162, 39, 0.45);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.luxe-demo-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: #5C4308;
+  font-weight: 600;
+}
+
+.luxe-demo-btn {
+  background: #1C1C1C;
+  color: #FFFFFF;
+  border: 1px solid #1C1C1C;
+  border-radius: 8px;
+  padding: 0.45rem 0.95rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.luxe-demo-btn:hover {
+  background: #C9A227;
+  border-color: #C9A227;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+/* Form Controls */
+.luxe-form-group {
+  margin-bottom: 1.25rem;
+}
+
+.luxe-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #1C1C1C;
+  margin-bottom: 0.45rem;
+}
+
+.luxe-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.luxe-input-icon {
+  position: absolute;
+  left: 14px;
+  color: #A98216;
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+
+.luxe-input {
+  width: 100%;
+  padding: 0.75rem 2.85rem 0.75rem 2.65rem;
+  font-size: 0.9rem;
+  background-color: #F8F8F6;
+  border: 1px solid #EAEAEA;
+  border-radius: 10px;
+  color: #1C1C1C;
+  transition: all 0.25s ease;
+  outline: none;
+}
+
+.luxe-input:focus {
+  background-color: #FFFFFF;
+  border-color: #C9A227;
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.15);
+}
+
+.luxe-input::placeholder {
+  color: #999999;
+  font-size: 0.85rem;
+}
+
+.luxe-eye-toggle {
+  position: absolute;
+  right: 12px;
+  background: transparent;
+  border: none;
+  color: #777777;
+  font-size: 0.95rem;
+  padding: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+
+.luxe-eye-toggle:hover {
+  color: #1C1C1C;
+}
+
+/* Options Row (Remember me & Forgot pass) */
+.luxe-options-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  font-size: 0.8rem;
+}
+
+.luxe-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #777777;
+  cursor: pointer;
+}
+
+.luxe-checkbox-label input[type="checkbox"] {
+  accent-color: #C9A227;
+  cursor: pointer;
+}
+
+.luxe-forgot-link {
+  color: #A98216;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.luxe-forgot-link:hover {
+  color: #1C1C1C;
+  text-decoration: underline;
+}
+
+/* Primary Luxury Gold Button */
+.luxe-submit-btn {
+  width: 100%;
+  padding: 0.85rem 1.5rem;
+  background: linear-gradient(135deg, #D4AF37 0%, #C9A227 50%, #B38E1B 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  box-shadow: 0 8px 24px rgba(201, 162, 39, 0.28);
+  transition: all 0.25s ease;
+}
+
+.luxe-submit-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #C9A227 0%, #B38E1B 50%, #987611 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(201, 162, 39, 0.38);
+}
+
+.luxe-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Alert Notices */
+.luxe-alert {
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  margin-bottom: 1.25rem;
+  line-height: 1.5;
+}
+
+.luxe-alert-warning {
+  background-color: #FBF7E9;
+  border: 1px solid rgba(201, 162, 39, 0.4);
+  color: #5C4308;
+}
+
+.luxe-alert-success {
+  background-color: #F0FDF4;
+  border: 1px solid #86EFAC;
+  color: #166534;
+}
+
+/* Active Signed-In Panel */
+.luxe-active-session {
+  background: #F8F8F6;
+  border: 1px solid #EAEAEA;
+  border-radius: 14px;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.luxe-session-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #C9A227, #A98216);
+  color: #FFFFFF;
+  font-size: 1.2rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+  box-shadow: 0 4px 14px rgba(201, 162, 39, 0.25);
+}
+
+.luxe-session-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1C1C1C;
+  margin-bottom: 0.2rem;
+}
+
+.luxe-session-role {
+  display: inline-block;
+  background: #FFFFFF;
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  color: #A98216;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.85rem;
+}
+
+/* Card Footer */
+.luxe-card-footer {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #EAEAEA;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  color: #777777;
+}
+
+.luxe-footer-brand {
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.luxe-footer-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #10B981;
+  font-weight: 600;
+}

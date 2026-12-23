@@ -1,0 +1,30 @@
+# Dependencies & Build Outputs
+node_modules/
+dist/
+dist-ssr/
+target/
+build/
+
+# Environment & Secrets
+.env
+.env.*
+*.local
+
+# Uploads & Archives
+uploads/
+*.zip
+*.log
+
+# IDE & OS
+.settings/
+.classpath
+.project
+.apt_generated
+.factorypath
+.springBeans
+.sts4-cache
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
